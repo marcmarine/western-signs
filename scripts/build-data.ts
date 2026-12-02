@@ -1,19 +1,19 @@
 import * as fs from 'fs'
 import * as path from 'path'
-import { angles } from './src/data/angles'
-import { aspects } from './src/data/aspects'
-import ca from './src/data/dictionaries/ca'
-import de from './src/data/dictionaries/de'
-import fr from './src/data/dictionaries/fr'
-import it from './src/data/dictionaries/it'
-import ptBR from './src/data/dictionaries/pt-BR'
-import en from './src/data/dictionaries/en'
-import es from './src/data/dictionaries/es'
-import houses from './src/data/houses'
-import planets from './src/data/planets'
-import signs from './src/data/signs'
+import { angles } from '../src/data/angles'
+import { aspects } from '../src/data/aspects'
+import ca from '../src/data/dictionaries/ca'
+import de from '../src/data/dictionaries/de'
+import fr from '../src/data/dictionaries/fr'
+import it from '../src/data/dictionaries/it'
+import ptBR from '../src/data/dictionaries/pt-BR'
+import en from '../src/data/dictionaries/en'
+import es from '../src/data/dictionaries/es'
+import houses from '../src/data/houses'
+import planets from '../src/data/planets'
+import signs from '../src/data/signs'
 
-const outputDir: string = path.resolve(import.meta.dir, 'dist')
+const outputDir: string = path.resolve(import.meta.dir, '..', 'dist')
 
 // Each language goes in its own file, so a project only loads the ones it uses
 export const labels = { en, es, ca, de, fr, it, 'pt-BR': ptBR }

@@ -4,7 +4,7 @@ import { aspects } from '@/data/aspects'
 import { SIGNS } from '@/data/constants'
 import signs from '@/data/signs'
 import type { SignId } from '@/definitions'
-import { createData, labels } from '../build-data'
+import { createData, labels } from '../scripts/build-data'
 
 describe('Data', () => {
   it('should be return signs in the correct order', () => {

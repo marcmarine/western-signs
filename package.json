@@ -56,11 +56,11 @@
   ],
   "license": "MIT",
   "scripts": {
-    "build": "bun run build:types && bun build.ts && bun build-data.ts",
+    "build": "bun run build:types && bun scripts/build.ts && bun scripts/build-data.ts",
     "build:types": "bunx tsc --project tsconfig.types.json",
     "build:docs": "bunx typedoc",
     "format": "biome check --write",
-    "icons": "bun sync-icons.ts",
+    "icons": "bun scripts/sync-icons.ts",
     "prebuild": "rm -rf dist"
   },
   "type": "module",
