@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'bun:test'
-import type { Dictionary } from '@/definitions'
+import { afterEach, describe, expect, it, spyOn } from 'bun:test'
+import type { Dictionary, Language } from '@/definitions'
 import { ASPECTS, ELEMENTS, i18n, LANGUAGES, SIGNS, zodiac } from '@/index'
 import '@/locale/es'
 import '@/locale/ca'
@@ -135,6 +135,67 @@ describe('resolveLanguage', () => {
     for (const tag of ['es-AR', 'pt', 'de-CH', 'xx']) {
       expect(languages).toContain(resolveLanguage(tag))
     }
+  })
+})
+
+describe('has', () => {
+  it('should tell the imported languages', () => {
+    expect(i18n.has('en')).toBe(true)
+    expect(i18n.has('es')).toBe(true)
+    expect(i18n.has('pt-BR')).toBe(true)
+  })
+
+  it('should reject what is not an imported language', () => {
+    expect(i18n.has('ja')).toBe(false)
+    expect(i18n.has('ES')).toBe(false)
+    expect(i18n.has('')).toBe(false)
+  })
+
+  it('should filter the imported languages', () => {
+    expect(Object.values(LANGUAGES).filter(i18n.has)).toEqual(
+      Object.values(LANGUAGES)
+    )
+  })
+})
+
+describe('missing language warning', () => {
+  const nodeEnv = process.env.NODE_ENV
+  const warn = spyOn(console, 'warn').mockImplementation(() => {})
+
+  afterEach(() => {
+    process.env.NODE_ENV = nodeEnv
+    warn.mockClear()
+  })
+
+  it('should warn once per language that has not been imported', () => {
+    const language = 'xx' as Language
+
+    expect(t(SIGNS.TAURUS, language)).toBe(SIGNS.TAURUS)
+    i18n.label(zodiac.signs.get(SIGNS.TAURUS), language)
+    i18n.locale(language).t(SIGNS.ARIES)
+
+    expect(warn).toHaveBeenCalledTimes(1)
+    expect(warn.mock.calls[0][0]).toContain("import 'western-signs/locale/xx'")
+  })
+
+  it('should warn when a locale is fixed, before translating', () => {
+    i18n.locale('yy' as Language)
+
+    expect(warn).toHaveBeenCalledTimes(1)
+  })
+
+  it('should not warn for an imported language', () => {
+    t(SIGNS.TAURUS, 'es')
+    i18n.locale('ca')
+
+    expect(warn).not.toHaveBeenCalled()
+  })
+
+  it('should not warn in production', () => {
+    process.env.NODE_ENV = 'production'
+    t(SIGNS.TAURUS, 'zz' as Language)
+
+    expect(warn).not.toHaveBeenCalled()
   })
 })
 

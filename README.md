@@ -334,7 +334,30 @@ import 'western-signs/locale/pt-BR'
 | Portuguese (Brazil) | `western-signs/locale/pt-BR` |
 
 > [!IMPORTANT]
-> A language you haven't imported gives no error: its translations are just missing, so you get the identifiers back, e.g. `'taurus'` instead of `'Tauro'`. If you see identifiers where you expected text, check the import.
+> A language you haven't imported gives no error: its translations are just missing, so you get the identifiers back, e.g. `'taurus'` instead of `'Tauro'`. In development, a warning in the console tells you which import is missing. It is left out of production builds.
+
+`i18n.has()` tells whether a language has been imported:
+
+```js
+i18n.has('es')
+// Output: true
+
+Object.values(LANGUAGES).filter(i18n.has)
+// Output: ['en', 'es', ...], the languages you can offer
+```
+
+To load a language only when it is needed, import it dynamically and wait for it before translating. Write one import per language, as bundlers can't always resolve an import built from a variable:
+
+```js
+const locales = {
+  es: () => import('western-signs/locale/es'),
+  ca: () => import('western-signs/locale/ca')
+}
+
+await locales[language]()
+
+i18n.t(SIGNS.TAURUS, language)
+```
 
 `i18n.label()` adds the translations of a sign, planet, house or aspect as `labels`. The other fields are kept as they are, so the result can still be compared with the constants:
 
@@ -560,6 +583,7 @@ The 1.x documentation of `getSymbol` also listed `nonScalingStroke` as `true` by
 - [i18n.label](https://marcmarine.github.io/western-signs/functions/i18n.label)
 - [i18n.locale](https://marcmarine.github.io/western-signs/functions/i18n.locale)
 - [i18n.resolveLanguage](https://marcmarine.github.io/western-signs/functions/i18n.resolveLanguage)
+- [i18n.has](https://marcmarine.github.io/western-signs/functions/i18n.has)
 
 ### Interfaces
 

@@ -1,6 +1,50 @@
 import { dictionaries } from './data/dictionaries/index.ts'
 import type { Dictionary, Labeled, Language } from './definitions.ts'
 
+const warned = new Set<string>()
+
+function getDictionary(language: string): Dictionary | undefined {
+  const dictionary = dictionaries.get(language)
+
+  if (!dictionary && !warned.has(language)) {
+    warned.add(language)
+
+    try {
+      if (process.env.NODE_ENV !== 'production') {
+        console.warn(
+          `[western-signs] The language "${language}" has not been imported, so identifiers are returned instead of translations. ` +
+            `Import it with: import 'western-signs/locale/${language}'`
+        )
+      }
+    } catch {}
+  }
+
+  return dictionary
+}
+
+/**
+ * Tells whether a language has been imported, so its translations are available.
+ * English is always available. It also narrows the type of the value to `Language`.
+ * @param {string} language - A language, e.g. one chosen by the user.
+ * @returns {boolean} `true` if the language has been imported.
+ *
+ * @example
+ * import { LANGUAGES, i18n } from 'western-signs'
+ * import 'western-signs/locale/es'
+ *
+ * i18n.has('es')
+ * // Output: true
+ *
+ * i18n.has('fr')
+ * // Output: false
+ *
+ * Object.values(LANGUAGES).filter(i18n.has)
+ * // Output: ['en', 'es']
+ */
+export function has(language: string): language is Language {
+  return dictionaries.has(language)
+}
+
 /**
  * Translates a key into the given language, or into English.
  * @param {keyof Dictionary} key - The key to translate, e.g. `SIGNS.TAURUS`.
@@ -18,7 +62,7 @@ import type { Dictionary, Labeled, Language } from './definitions.ts'
  * // Output: Tauro
  */
 export function t(key: keyof Dictionary, language: Language = 'en'): string {
-  const dictionary = dictionaries.get(language)
+  const dictionary = getDictionary(language)
 
   return dictionary && Object.hasOwn(dictionary, key) ? dictionary[key] : key
 }
@@ -48,7 +92,7 @@ export function label<T extends { id: string }>(
   item: T,
   language: Language = 'en'
 ): Labeled<T> {
-  const dictionary = dictionaries.get(language)
+  const dictionary = getDictionary(language)
   // English is always registered and has every identifier, so it tells them apart from glyphs
   const isId = (value: unknown): value is keyof Dictionary =>
     typeof value === 'string' &&
@@ -139,6 +183,9 @@ export function resolveLanguage(
  * // Output: Tauro
  */
 export function locale(language: Language) {
+  // Warns as soon as the language is fixed, rather than on the first translation
+  getDictionary(language)
+
   return {
     /** Translates a key, as {@link t | `t()`} does. */
     t: (key: keyof Dictionary) => t(key, language),
