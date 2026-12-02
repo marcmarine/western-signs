@@ -13,7 +13,7 @@ The **Western Signs** library provides the data of western astrology: signs, pla
 <details close>
 <summary>WordArt</summary>
 
-![West Art](https://github.com/marcmarine/western-signs/raw/main/WestArt.gif)
+![West Art](https://github.com/marcmarine/western-signs/raw/main/.github/assets/WestArt.gif)
 
 </details>
 
