@@ -163,3 +163,13 @@ export const DIGNITIES = {
   DETRIMENT: 'detriment',
   FALL: 'fall'
 } as const
+
+export const LANGUAGES = {
+  EN: 'en',
+  ES: 'es',
+  CA: 'ca',
+  DE: 'de',
+  FR: 'fr',
+  IT: 'it',
+  PT_BR: 'pt-BR'
+} as const

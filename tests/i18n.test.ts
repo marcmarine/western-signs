@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { Dictionary } from '@/definitions'
-import { ASPECTS, ELEMENTS, i18n, SIGNS, zodiac } from '@/index'
+import { ASPECTS, ELEMENTS, i18n, LANGUAGES, SIGNS, zodiac } from '@/index'
 import '@/locale/es'
 import '@/locale/ca'
 import '@/locale/de'
@@ -85,6 +85,45 @@ describe('locale', () => {
 
     expect(es.t(SIGNS.PISCES)).toBe('Piscis')
     expect(ca.t(SIGNS.PISCES)).toBe('Peixos')
+  })
+})
+
+describe('resolveLanguage', () => {
+  const { resolveLanguage } = i18n
+
+  it.each([
+    ['es', 'es'],
+    ['es-MX', 'es'],
+    ['ca-ES-valencia', 'ca'],
+    ['pt', 'pt-BR'],
+    ['pt-PT', 'pt-BR'],
+    ['pt-br', 'pt-BR'],
+    ['de_AT', 'de'],
+    ['EN-US', 'en']
+  ])('should resolve "%s" to "%s"', (tag, expected) => {
+    expect(resolveLanguage(tag)).toBe(expected)
+  })
+
+  it('should take the first preferred language that is available', () => {
+    expect(resolveLanguage(['ja-JP', 'fr-CA', 'es'])).toBe('fr')
+  })
+
+  it('should try each preferred language in order, exactly and then by base', () => {
+    expect(resolveLanguage(['it-CH', 'it'])).toBe('it')
+    expect(resolveLanguage(['pt-PT', 'es'])).toBe('pt-BR')
+  })
+
+  it('should fall back to English', () => {
+    expect(resolveLanguage(['ja', 'zh-Hant'])).toBe('en')
+    expect(resolveLanguage([])).toBe('en')
+  })
+
+  it('should only return languages from LANGUAGES', () => {
+    const languages: string[] = Object.values(LANGUAGES)
+
+    for (const tag of ['es-AR', 'pt', 'de-CH', 'xx']) {
+      expect(languages).toContain(resolveLanguage(tag))
+    }
   })
 })
 

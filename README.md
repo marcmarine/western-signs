@@ -384,6 +384,30 @@ label(zodiac.signs.get(SIGNS.TAURUS)).labels.name
 // Output: Tauro
 ```
 
+To use the language of the browser, `i18n.resolveLanguage()` picks the first of the user's preferred languages that has been imported. Regional variants resolve to their base language, so `es-MX` gives `es` and `pt` or `pt-PT` give `pt-BR`. If none matches, it gives English:
+
+```js
+import 'western-signs/locale/es'
+import 'western-signs/locale/pt-BR'
+
+const { t, label } = i18n.locale(i18n.resolveLanguage(navigator.languages))
+
+i18n.resolveLanguage(['es-MX', 'en'])
+// Output: es
+
+i18n.resolveLanguage(['fr-FR', 'pt-PT'])
+// Output: pt-BR (French has not been imported)
+```
+
+`LANGUAGES` lists every language the library has a translation for, e.g. to build a language picker:
+
+```js
+import { LANGUAGES } from 'western-signs'
+
+Object.values(LANGUAGES)
+// Output: ['en', 'es', 'ca', 'de', 'fr', 'it', 'pt-BR']
+```
+
 ### Symbols
 
 The `getSymbol` function returns the SVG of a sign, planet, aspect or angle, with options to customize its appearance.
@@ -535,6 +559,7 @@ The 1.x documentation of `getSymbol` also listed `nonScalingStroke` as `true` by
 - [i18n.t](https://marcmarine.github.io/western-signs/functions/i18n.t)
 - [i18n.label](https://marcmarine.github.io/western-signs/functions/i18n.label)
 - [i18n.locale](https://marcmarine.github.io/western-signs/functions/i18n.locale)
+- [i18n.resolveLanguage](https://marcmarine.github.io/western-signs/functions/i18n.resolveLanguage)
 
 ### Interfaces
 

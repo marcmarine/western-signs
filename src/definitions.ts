@@ -11,6 +11,7 @@ import type {
   HORIZONS,
   HOUSE_MODALITIES,
   HOUSES,
+  LANGUAGES,
   MERIDIANS,
   MODALITIES,
   PLANET_TYPE,
@@ -20,9 +21,9 @@ import type {
   SIGNS
 } from './data/constants.ts'
 
-export type Language = 'en' | 'es' | 'ca' | 'de' | 'fr' | 'it' | 'pt-BR'
-
 type ObjectValues<T> = T[keyof T]
+
+export type Language = ObjectValues<typeof LANGUAGES>
 
 export type SignId = ObjectValues<typeof SIGNS>
 export type ElementId = ObjectValues<typeof ELEMENTS>

@@ -81,6 +81,46 @@ export function label<T extends { id: string }>(
 }
 
 /**
+ * Picks the language to translate into from the user's preferred ones, e.g. `navigator.languages`.
+ * Only languages that have been imported are considered. Each tag is matched in order, first exactly
+ * and then by its base language, so `es-MX` gives `es` and `pt` or `pt-PT` give `pt-BR`.
+ * @param {string | readonly string[]} languages - Language tags, from most to least preferred.
+ * @returns {Language} The first imported language that matches, or English if none does.
+ *
+ * @example
+ * import { i18n } from 'western-signs'
+ * import 'western-signs/locale/es'
+ * import 'western-signs/locale/pt-BR'
+ *
+ * i18n.resolveLanguage(['es-MX', 'en'])
+ * // Output: es
+ *
+ * i18n.resolveLanguage(['fr-FR', 'pt-PT'])
+ * // Output: pt-BR (French has not been imported)
+ *
+ * const { t, label } = i18n.locale(i18n.resolveLanguage(navigator.languages))
+ */
+export function resolveLanguage(
+  languages: string | readonly string[]
+): Language {
+  const available = [...dictionaries.keys()] as Language[]
+  const base = (tag: string) => tag.split('-')[0]
+
+  for (const language of typeof languages === 'string'
+    ? [languages]
+    : languages) {
+    const tag = language.trim().replaceAll('_', '-').toLowerCase()
+    const match =
+      available.find(lang => lang.toLowerCase() === tag) ??
+      available.find(lang => base(lang) === base(tag))
+
+    if (match) return match
+  }
+
+  return 'en'
+}
+
+/**
  * Returns `t` and `label` fixed to the given language, to work in it without passing it on every call.
  * @param {Language} language - The language to translate into.
  *
