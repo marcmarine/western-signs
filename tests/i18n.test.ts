@@ -33,6 +33,17 @@ describe('t', () => {
   it('should return the key itself if no translation is found', () => {
     expect(t('unknown' as keyof Dictionary)).toBe('unknown')
   })
+
+  it.each(['constructor', 'toString', 'hasOwnProperty', '__proto__'])(
+    'should not take "%s" from the prototype',
+    key => {
+      const prototypeKey = key as keyof Dictionary
+
+      expect(t(prototypeKey)).toBe(key)
+      expect(t(prototypeKey, 'es')).toBe(key)
+      expect(i18n.locale('es').t(prototypeKey)).toBe(key)
+    }
+  )
 })
 
 describe('label', () => {
@@ -100,7 +111,7 @@ describe('resolveLanguage', () => {
     ['pt-br', 'pt-BR'],
     ['de_AT', 'de'],
     ['EN-US', 'en']
-  ])('should resolve "%s" to "%s"', (tag, expected) => {
+  ] as const)('should resolve "%s" to "%s"', (tag, expected) => {
     expect(resolveLanguage(tag)).toBe(expected)
   })
 

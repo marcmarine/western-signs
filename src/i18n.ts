@@ -18,7 +18,9 @@ import type { Dictionary, Labeled, Language } from './definitions.ts'
  * // Output: Tauro
  */
 export function t(key: keyof Dictionary, language: Language = 'en'): string {
-  return dictionaries.get(language)?.[key] ?? key
+  const dictionary = dictionaries.get(language)
+
+  return dictionary && Object.hasOwn(dictionary, key) ? dictionary[key] : key
 }
 
 /**
