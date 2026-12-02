@@ -1,5 +1,5 @@
-import type { Angle } from '../definitions'
-import { ANGLES, AXES } from './constants'
+import type { Angle } from '../definitions.ts'
+import { ANGLES, AXES } from './constants.ts'
 
 export const angles: Angle[] = [
   {

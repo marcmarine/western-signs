@@ -1,5 +1,5 @@
-import { dictionaries } from './data/dictionaries'
-import type { Dictionary, Labeled, Language } from './definitions'
+import { dictionaries } from './data/dictionaries/index.ts'
+import type { Dictionary, Labeled, Language } from './definitions.ts'
 
 /**
  * Translates a key into the given language, or into English.

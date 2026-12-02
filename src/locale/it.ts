@@ -1,4 +1,4 @@
-import { registerDictionary } from '../data/dictionaries'
-import it from '../data/dictionaries/it'
+import { registerDictionary } from '../data/dictionaries/index.ts'
+import it from '../data/dictionaries/it.ts'
 
 registerDictionary('it', it)

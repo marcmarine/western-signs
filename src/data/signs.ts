@@ -1,4 +1,4 @@
-import type { Sign, SignId } from '../definitions'
+import type { Sign, SignId } from '../definitions.ts'
 import {
   BODY_PARTS,
   CHARACTERS,
@@ -8,7 +8,7 @@ import {
   POLARITIES,
   SEASONS,
   SIGNS
-} from './constants'
+} from './constants.ts'
 
 const signs: Record<SignId, Sign> = {
   aries: {

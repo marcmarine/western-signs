@@ -1,6 +1,6 @@
-import type { Planet, PlanetId, Rulers, SignId } from '../definitions'
-import { PLANET_TYPE, PLANETS, SIGNS } from './constants'
-import signs from './signs'
+import type { Planet, PlanetId, Rulers, SignId } from '../definitions.ts'
+import { PLANET_TYPE, PLANETS, SIGNS } from './constants.ts'
+import signs from './signs.ts'
 
 // The dignities are added below, from the rulers of each sign
 const entries: Record<PlanetId, Omit<Planet, 'dignities'>> = {

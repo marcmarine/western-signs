@@ -1,5 +1,5 @@
-import type { Aspect } from '../definitions'
-import { ASPECT_QUALITY, ASPECT_TYPE, ASPECTS } from './constants'
+import type { Aspect } from '../definitions.ts'
+import { ASPECT_QUALITY, ASPECT_TYPE, ASPECTS } from './constants.ts'
 
 export const aspects: Aspect[] = [
   {

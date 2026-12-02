@@ -1,12 +1,12 @@
-import type { House, HouseNumber } from '../definitions'
+import type { House, HouseNumber } from '../definitions.ts'
 import {
   HORIZONS,
   HOUSE_MODALITIES,
   HOUSES,
   MERIDIANS,
   SIGNS
-} from './constants'
-import signs from './signs'
+} from './constants.ts'
+import signs from './signs.ts'
 
 // Angular, succedent and cadent repeat in that order from the 1st house
 const MODALITY_CYCLE = [

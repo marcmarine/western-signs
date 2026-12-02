@@ -1,9 +1,9 @@
-import { angles } from './data/angles'
-import { aspects } from './data/aspects'
-import { DIGNITIES } from './data/constants'
-import houses from './data/houses'
-import planets from './data/planets'
-import signs from './data/signs'
+import { angles } from './data/angles.ts'
+import { aspects } from './data/aspects.ts'
+import { DIGNITIES } from './data/constants.ts'
+import houses from './data/houses.ts'
+import planets from './data/planets.ts'
+import signs from './data/signs.ts'
 import type {
   Angle,
   AngleId,
@@ -18,9 +18,9 @@ import type {
   Sign,
   SignId,
   ZodiacPosition
-} from './definitions'
-import { normalize, sunLongitude } from './sun'
-import { fromLocal } from './time'
+} from './definitions.ts'
+import { normalize, sunLongitude } from './sun.ts'
+import { fromLocal } from './time.ts'
 
 type AtOptions =
   /** An instant. */

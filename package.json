@@ -56,8 +56,7 @@
   ],
   "license": "MIT",
   "scripts": {
-    "build": "bun run build:types && bun scripts/build.ts && bun scripts/build-data.ts",
-    "build:types": "bunx tsc --project tsconfig.types.json",
+    "build": "bunx tsc --project tsconfig.build.json && bun scripts/build-data.ts",
     "build:docs": "bunx typedoc",
     "format": "biome check --write",
     "icons": "bun scripts/sync-icons.ts",

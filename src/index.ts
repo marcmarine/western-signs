@@ -18,7 +18,7 @@ export {
   POLARITIES,
   SEASONS,
   SIGNS
-} from './data/constants'
+} from './data/constants.ts'
 export type {
   Angle,
   AngleId,
@@ -54,8 +54,8 @@ export type {
   SymbolId,
   SymbolOptions,
   ZodiacPosition
-} from './definitions'
-export { getSymbol } from './getSymbol'
-export * as i18n from './i18n'
-export type { Zodiac } from './zodiac'
-export { zodiac } from './zodiac'
+} from './definitions.ts'
+export { getSymbol } from './getSymbol.ts'
+export * as i18n from './i18n.ts'
+export type { Zodiac } from './zodiac.ts'
+export { zodiac } from './zodiac.ts'

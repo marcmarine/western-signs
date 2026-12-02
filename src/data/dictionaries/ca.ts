@@ -1,4 +1,4 @@
-import type { Dictionary } from '../../definitions'
+import type { Dictionary } from '../../definitions.ts'
 
 const ca: Dictionary = {
   aries: 'Àries',

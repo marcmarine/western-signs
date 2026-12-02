@@ -18,7 +18,7 @@ import type {
   POLARITIES,
   SEASONS,
   SIGNS
-} from './data/constants'
+} from './data/constants.ts'
 
 export type Language = 'en' | 'es' | 'ca' | 'de' | 'fr' | 'it' | 'pt-BR'
 
