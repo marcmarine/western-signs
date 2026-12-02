@@ -1,3 +1,14 @@
+## [2.2.0](https://github.com/marcmarine/western-signs/compare/v2.1.0...v2.2.0) (2026-12-02)
+
+### Features
+
+* Add i18n.has and warn about missing languages ([010beba](https://github.com/marcmarine/western-signs/commit/010bebafa76f64a4d4f79b6bea1eb57afedec729))
+* Add LANGUAGES and i18n.resolveLanguage ([fba692e](https://github.com/marcmarine/western-signs/commit/fba692eb67f8bd22bb33aec8955383fb804eda7e))
+
+### Bug Fixes
+
+* Ignore inherited keys in i18n.t ([bc7fc37](https://github.com/marcmarine/western-signs/commit/bc7fc37936a1d3ed66f9757bf39b83f9b063e328))
+
 ## [2.1.0](https://github.com/marcmarine/western-signs/compare/v2.0.0...v2.1.0) (2026-11-21)
 
 ### Features
