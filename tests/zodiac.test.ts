@@ -20,7 +20,7 @@ describe('zodiac', () => {
     zodiac.aspects.all().pop()
 
     expect(zodiac.houses.all()).toHaveLength(12)
-    expect(zodiac.aspects.all()).toHaveLength(11)
+    expect(zodiac.aspects.all()).toHaveLength(14)
   })
 
   describe('zodiac.houses', () => {
@@ -52,7 +52,22 @@ describe('zodiac', () => {
     it('should return all aspects ordered by angle', () => {
       const angles = zodiac.aspects.all().map(aspect => aspect.angle)
 
-      expect(angles).toEqual([0, 30, 45, 60, 72, 90, 120, 135, 144, 150, 180])
+      expect(angles).toEqual([
+        0,
+        30,
+        45,
+        360 / 7,
+        60,
+        72,
+        90,
+        (2 * 360) / 7,
+        120,
+        135,
+        144,
+        150,
+        (3 * 360) / 7,
+        180
+      ])
     })
   })
 

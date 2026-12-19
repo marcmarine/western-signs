@@ -136,13 +136,16 @@ export const ASPECTS = {
   CONJUNCTION: 'conjunction',
   SEMISEXTILE: 'semi-sextile',
   SEMISQUARE: 'semi-square',
+  SEPTILE: 'septile',
   SEXTILE: 'sextile',
   QUINTILE: 'quintile',
   SQUARE: 'square',
+  BISEPTILE: 'bi-septile',
   TRINE: 'trine',
   SESQUISQUARE: 'sesqui-square',
   BIQUINTILE: 'bi-quintile',
   QUINCUNX: 'quincunx',
+  TRISEPTILE: 'tri-septile',
   OPPOSITION: 'opposition'
 } as const
 

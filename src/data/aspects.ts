@@ -27,6 +27,14 @@ export const aspects: Aspect[] = [
     quality: ASPECT_QUALITY.DISHARMONIOUS
   },
   {
+    id: ASPECTS.SEPTILE,
+    angle: 360 / 7,
+    glyph: 'S',
+    harmonic: 7,
+    type: ASPECT_TYPE.MINOR,
+    quality: ASPECT_QUALITY.NEUTRAL
+  },
+  {
     id: ASPECTS.SEXTILE,
     angle: 60,
     glyph: '⚹',
@@ -49,6 +57,14 @@ export const aspects: Aspect[] = [
     harmonic: 4,
     type: ASPECT_TYPE.MAJOR,
     quality: ASPECT_QUALITY.DISHARMONIOUS
+  },
+  {
+    id: ASPECTS.BISEPTILE,
+    angle: (2 * 360) / 7,
+    glyph: 'bS',
+    harmonic: 7,
+    type: ASPECT_TYPE.MINOR,
+    quality: ASPECT_QUALITY.NEUTRAL
   },
   {
     id: ASPECTS.TRINE,
@@ -81,6 +97,14 @@ export const aspects: Aspect[] = [
     harmonic: 12,
     type: ASPECT_TYPE.MINOR,
     quality: ASPECT_QUALITY.DISHARMONIOUS
+  },
+  {
+    id: ASPECTS.TRISEPTILE,
+    angle: (3 * 360) / 7,
+    glyph: 'tS',
+    harmonic: 7,
+    type: ASPECT_TYPE.MINOR,
+    quality: ASPECT_QUALITY.NEUTRAL
   },
   {
     id: ASPECTS.OPPOSITION,

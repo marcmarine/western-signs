@@ -237,30 +237,33 @@ zodiac.aspects.get(ASPECTS.TRINE)
 
 | property   | description                                                                                                                       |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `angle`    | The angle in degrees, from 0 (conjunction) to 180 (opposition)                                                                    |
+| `angle`    | The angle in degrees, from 0 (conjunction) to 180 (opposition). Septiles are not whole numbers: 360 / 7 ≈ 51.43° for the septile  |
 | `harmonic` | The number the circle is divided by to get the aspect's family: 4 for the square (90°), 8 for the semi-square and sesqui-square   |
 | `type`     | `major` or `minor`                                                                                                                |
 | `quality`  | `harmonious`, `disharmonious` or `neutral`, as the aspect is usually read. This varies between schools, especially for minor ones |
 
-These are the eleven aspects:
+These are the fourteen aspects:
 
-| aspect          | glyph | angle | harmonic | type    | quality         |
-| --------------- | ----- | ----- | -------- | ------- | --------------- |
-| `conjunction`   | ☌     | 0°    | 1        | `major` | `neutral`       |
-| `semi-sextile`  | ⚺     | 30°   | 12       | `minor` | `harmonious`    |
-| `semi-square`   | ∠     | 45°   | 8        | `minor` | `disharmonious` |
-| `sextile`       | ⚹     | 60°   | 6        | `major` | `harmonious`    |
-| `quintile`      | Q     | 72°   | 5        | `minor` | `harmonious`    |
-| `square`        | □     | 90°   | 4        | `major` | `disharmonious` |
-| `trine`         | △     | 120°  | 3        | `major` | `harmonious`    |
-| `sesqui-square` | ⚼     | 135°  | 8        | `minor` | `disharmonious` |
-| `bi-quintile`   | bQ    | 144°  | 5        | `minor` | `harmonious`    |
-| `quincunx`      | ⚻     | 150°  | 12       | `minor` | `disharmonious` |
-| `opposition`    | ☍     | 180°  | 2        | `major` | `disharmonious` |
+| aspect          | glyph | angle   | harmonic | type    | quality         |
+| --------------- | ----- | ------- | -------- | ------- | --------------- |
+| `conjunction`   | ☌     | 0°      | 1        | `major` | `neutral`       |
+| `semi-sextile`  | ⚺     | 30°     | 12       | `minor` | `harmonious`    |
+| `semi-square`   | ∠     | 45°     | 8        | `minor` | `disharmonious` |
+| `septile`       | S     | 51.43°  | 7        | `minor` | `neutral`       |
+| `sextile`       | ⚹     | 60°     | 6        | `major` | `harmonious`    |
+| `quintile`      | Q     | 72°     | 5        | `minor` | `harmonious`    |
+| `square`        | □     | 90°     | 4        | `major` | `disharmonious` |
+| `bi-septile`    | bS    | 102.86° | 7        | `minor` | `neutral`       |
+| `trine`         | △     | 120°    | 3        | `major` | `harmonious`    |
+| `sesqui-square` | ⚼     | 135°    | 8        | `minor` | `disharmonious` |
+| `bi-quintile`   | bQ    | 144°    | 5        | `minor` | `harmonious`    |
+| `quincunx`      | ⚻     | 150°    | 12       | `minor` | `disharmonious` |
+| `tri-septile`   | tS    | 154.29° | 7        | `minor` | `neutral`       |
+| `opposition`    | ☍     | 180°    | 2        | `major` | `disharmonious` |
 
 The five major aspects are the Ptolemaic ones: conjunction, sextile, square, trine and opposition. Some schools also count the quincunx as major; here it is minor.
 
-Quintiles have no Unicode character, so their glyphs are `Q` and `bQ`, as in most astrology software.
+Quintiles and septiles have no Unicode character, so their glyphs are letters, as in most astrology software: `Q` and `bQ` for quintiles, and `S`, `bS` and `tS` for septiles. Septile angles are the exact fractions of 360 / 7, not rounded.
 
 ### Sun position
 

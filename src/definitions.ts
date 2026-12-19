@@ -317,13 +317,14 @@ export interface Aspect {
   /**
    * The angle of the aspect in degrees.
    * Examples: 0 for Conjunction, 90 for Square, 120 for Trine, 180 for Opposition.
+   * Septiles divide the circle by 7, so their angle is not a whole number: 360 / 7 ≈ 51.43 for Septile.
    */
   angle: number
 
   /**
    * The glyph representing the aspect.
-   * Quintiles have no Unicode character, so they use the letters common in astrology software.
-   * Examples: "☌" for Conjunction, "△" for Trine, "Q" for Quintile, "bQ" for Bi-quintile.
+   * Quintiles and septiles have no Unicode character, so they use the letters common in astrology software.
+   * Examples: "☌" for Conjunction, "△" for Trine, "Q" for Quintile, "bQ" for Bi-quintile, "S" for Septile, "bS" for Bi-septile.
    */
   glyph: string
 
