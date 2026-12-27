@@ -1,3 +1,12 @@
+## [2.3.0](https://github.com/marcmarine/western-signs/compare/v2.2.0...v2.3.0) (2026-12-27)
+
+### Features
+
+* Add decans to the zodiac API ([eb5c366](https://github.com/marcmarine/western-signs/commit/eb5c366fc6e321d90e8dee4aaa847f5c915cd1ee))
+* Add rulers all to dignities ([7562692](https://github.com/marcmarine/western-signs/commit/75626927eb930141410ea729de012ebb55a58c6b))
+* Add septile aspect symbols ([7a1c8bf](https://github.com/marcmarine/western-signs/commit/7a1c8bfbe95474c50f67eaecd9945dafdef88ddf))
+* Add septile, bi-septile and tri-septile aspects ([c22cc81](https://github.com/marcmarine/western-signs/commit/c22cc815496d48aee233175444815750978aca54))
+
 ## [2.2.0](https://github.com/marcmarine/western-signs/compare/v2.1.0...v2.2.0) (2026-12-02)
 
 ### Features
