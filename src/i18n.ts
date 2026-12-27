@@ -179,7 +179,7 @@ export function resolveLanguage(
  * es.t(SIGNS.TAURUS)
  * // Output: Tauro
  *
- * es.label(zodiac.signs.get(SIGNS.TAURUS)).name
+ * es.label(zodiac.signs.get(SIGNS.TAURUS)).labels.name
  * // Output: Tauro
  */
 export function locale(language: Language) {
