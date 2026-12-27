@@ -167,6 +167,12 @@ describe('missing language warning', () => {
     warn.mockClear()
   })
 
+  it('should keep the identifier of a decan as its name', () => {
+    const decan = zodiac.decans.get('taurus-2')
+
+    expect(i18n.label(decan, 'ww' as Language).labels.name).toBe('taurus-2')
+  })
+
   it('should warn once per language that has not been imported', () => {
     const language = 'xx' as Language
 

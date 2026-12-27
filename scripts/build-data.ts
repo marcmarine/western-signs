@@ -9,6 +9,7 @@ import it from '../src/data/dictionaries/it'
 import ptBR from '../src/data/dictionaries/pt-BR'
 import en from '../src/data/dictionaries/en'
 import es from '../src/data/dictionaries/es'
+import decans from '../src/data/decans'
 import houses from '../src/data/houses'
 import planets from '../src/data/planets'
 import signs from '../src/data/signs'
@@ -22,6 +23,7 @@ export const labels = { en, es, ca, de, fr, it, 'pt-BR': ptBR }
 export function createData() {
   return {
     signs: Object.values(signs),
+    decans,
     planets: Object.values(planets),
     houses,
     angles,

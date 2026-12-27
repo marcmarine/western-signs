@@ -40,6 +40,8 @@ export type PlanetTypeId = ObjectValues<typeof PLANET_TYPE>
 export type AspectId = ObjectValues<typeof ASPECTS>
 export type HouseId = (typeof HOUSES)[number]
 export type HouseNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
+export type DecanNumber = 1 | 2 | 3
+export type DecanId = `${SignId}-${DecanNumber}`
 export type AngleId = ObjectValues<typeof ANGLES>
 export type AxisId = ObjectValues<typeof AXES>
 export type SymbolId = SignId | PlanetId | AspectId | AngleId
@@ -116,6 +118,46 @@ export interface Sign {
    * Examples: "spring" for Aries, "spring" for Taurus.
    */
   season: SeasonId
+}
+
+export interface Decan {
+  /**
+   * The identifier of the decan: its sign and its number.
+   * Examples: "aries-1", "taurus-2".
+   */
+  id: DecanId
+
+  /**
+   * The planet that has its face, the least of the essential dignities, in the decan.
+   * It follows the Chaldean order from Mars in the first decan of Aries, so only the
+   * seven traditional planets have one.
+   * Examples: "mars" for the first decan of Aries, "moon" for the second of Taurus.
+   */
+  face: PlanetId
+
+  /**
+   * The range of the decan along the ecliptic, in degrees from 0° Aries.
+   * A decan spans 10°, from `start` (included) to `end` (excluded).
+   * Example: `{ start: 40, end: 50 }` for the second decan of Taurus.
+   */
+  longitude: { readonly start: number; readonly end: number }
+
+  /**
+   * The position of the decan in its sign, from 1 to 3.
+   */
+  number: DecanNumber
+
+  /**
+   * The sign the decan is a third of.
+   */
+  sign: SignId
+
+  /**
+   * The sign the decan is given to by triplicity: the three decans of a sign go to the
+   * signs of its element, starting with itself. The rulers of this sign rule the decan.
+   * Examples: "taurus", "virgo" and "capricorn" for the decans of Taurus.
+   */
+  subsign: SignId
 }
 
 export interface House {

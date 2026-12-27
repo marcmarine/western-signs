@@ -1,3 +1,4 @@
+import decans from './data/decans.ts'
 import { dictionaries } from './data/dictionaries/index.ts'
 import type { Dictionary, Labeled, Language } from './definitions.ts'
 
@@ -67,12 +68,22 @@ export function t(key: keyof Dictionary, language: Language = 'en'): string {
   return dictionary && Object.hasOwn(dictionary, key) ? dictionary[key] : key
 }
 
+// Decans have no translation of their own: they are named after their sign, e.g. `Tauro II`
+function getName(id: string, dictionary?: Dictionary): string {
+  const decan = decans.find(decan => decan.id === id)
+
+  if (decan && dictionary)
+    return `${dictionary[decan.sign]} ${'I'.repeat(decan.number)}`
+
+  return dictionary?.[id as keyof Dictionary] ?? id
+}
+
 /**
  * Adds the translations of an item into the given language, or into English, as `labels`.
  * The item's fields are kept as they are, so they can still be compared with the exported constants.
  * `labels` holds the translation of the `id` as `name`, and of every field made of identifiers,
  * also inside nested objects such as `rulers`. Numbers and glyphs are left out.
- * @param item - A sign, planet, house or aspect, e.g. from `zodiac.signs.get()`.
+ * @param item - A sign, decan, planet, house, angle or aspect, e.g. from `zodiac.signs.get()`.
  * @param {Language} [language] - The language to translate into. Defaults to English.
  * @returns A copy of the item with its translations as `labels`.
  *
@@ -120,7 +131,7 @@ export function label<T extends { id: string }>(
   return {
     ...item,
     labels: {
-      name: dictionary?.[id as keyof Dictionary] ?? id,
+      name: getName(id, dictionary),
       ...(translate(rest) as object)
     }
   } as Labeled<T>

@@ -8,7 +8,7 @@ Simple interface for [western astrological](https://en.wikipedia.org/wiki/Wester
 [![TypeDoc](https://img.shields.io/badge/view-docs-yellow.svg)](https://marcmarine.github.io/western-signs)
 ![NPM Unpacked Size](https://img.shields.io/npm/unpacked-size/western-signs)
 
-The **Western Signs** library provides the data of western astrology: signs, planets, houses, angles and aspects, with their elements, modalities, rulers, dignities and glyphs, among other things. Values are identifiers you can compare and translate into several languages. It also finds the sign of any position along the ecliptic, and the Sun's position for any date.
+The **Western Signs** library provides the data of western astrology: signs, decans, planets, houses, angles and aspects, with their elements, modalities, rulers, dignities and glyphs, among other things. Values are identifiers you can compare and translate into several languages. It also finds the sign of any position along the ecliptic, and the Sun's position for any date.
 
 <details close>
 <summary>WordArt</summary>
@@ -30,13 +30,16 @@ npm install western-signs
 
 ### Zodiac
 
-The `zodiac` object groups signs, planets, houses, angles and aspects under a single API. Every group uses the same methods: `get` returns one item by its identifier, or by number for houses, and `all` returns the full list.
+The `zodiac` object groups signs, decans, planets, houses, angles and aspects under a single API. Every group uses the same methods: `get` returns one item by its identifier, or by number for houses and by sign and number for decans, and `all` returns the full list.
 
 ```js
 import { zodiac, ANGLES, ASPECTS, SIGNS, PLANETS } from 'western-signs'
 
 zodiac.signs.get(SIGNS.TAURUS)
 zodiac.signs.all()
+
+zodiac.decans.get(SIGNS.TAURUS, 2)
+zodiac.decans.all()
 
 zodiac.planets.get(PLANETS.VENUS)
 zodiac.planets.all()
@@ -113,6 +116,60 @@ zodiac.signs.degree(45.48)
 ```
 
 Longitudes outside 0–360, such as `-10` or `370`, are turned into that range.
+
+### Decans
+
+Each sign is divided into three decans of 10°. Get one by its sign and number, by its identifier, or by an ecliptic longitude:
+
+```js
+zodiac.decans.get(SIGNS.TAURUS, 2)
+zodiac.decans.get('taurus-2')
+zodiac.decans.at(45.48)
+// Output, the same for the three:
+{
+  id: 'taurus-2',
+  face: 'moon',
+  longitude: { start: 40, end: 50 },
+  number: 2,
+  sign: 'taurus',
+  subsign: 'virgo'
+}
+```
+
+| property    | description                                                                                                                   |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `sign`      | The sign the decan is a third of                                                                                              |
+| `number`    | The position of the decan in its sign, from 1 to 3                                                                            |
+| `longitude` | The range of the decan along the ecliptic, in degrees from 0° Aries, the start included and the end excluded                  |
+| `face`      | The planet that has its face in the decan, following the Chaldean order from Mars in the first decan of Aries                 |
+| `subsign`   | The sign the decan is given to by triplicity: the decans of a sign go to the three signs of its element, starting with itself |
+
+`face` and `subsign` are the two usual ways of giving a ruler to a decan. By triplicity, the rulers are those of the subsign:
+
+```js
+const decan = zodiac.decans.at(45.48)
+
+zodiac.signs.get(decan.subsign).rulers
+// Output: { modern: 'mercury', traditional: 'mercury' }
+```
+
+To get the decan of the Sun, pass the longitude that [`zodiac.at()`](#sun-position) returns:
+
+```js
+const { sun } = zodiac.at({
+  date: '2024-05-05T14:00',
+  timeZone: 'Europe/Madrid'
+})
+
+zodiac.decans.at(sun.longitude).id
+// Output: 'taurus-2'
+```
+
+To get the three decans of a sign, filter them:
+
+```js
+zodiac.decans.all().filter(decan => decan.sign === SIGNS.TAURUS)
+```
 
 ### Planets
 
@@ -362,7 +419,7 @@ await locales[language]()
 i18n.t(SIGNS.TAURUS, language)
 ```
 
-`i18n.label()` adds the translations of a sign, planet, house or aspect as `labels`. The other fields are kept as they are, so the result can still be compared with the constants:
+`i18n.label()` adds the translations of a sign, decan, planet, house, angle or aspect as `labels`. The other fields are kept as they are, so the result can still be compared with the constants:
 
 ```js
 import { ELEMENTS, i18n, SIGNS, zodiac } from 'western-signs'
@@ -386,7 +443,7 @@ taurus.element === ELEMENTS.EARTH
 // Output: true
 ```
 
-`labels.name` is the translation of the `id`. Numbers and glyphs are not translated, so they are left out of `labels`.
+`labels.name` is the translation of the `id`. Decans are named after their sign, e.g. `Tauro II`. Numbers and glyphs are not translated, so they are left out of `labels`.
 
 `i18n.t()` translates a single identifier, such as an element, an aspect or a dignity. It returns the identifier itself if there is no translation:
 
@@ -492,7 +549,7 @@ const html = `<span role="img" aria-label="${t(PLANETS.MARS)}">${getSymbol(PLANE
 
 The data behind the library is also published as JSON, for projects that don't run JavaScript or just want the data: a script in another language, a database seed, or the context given to a language model.
 
-`data.json` has `signs`, `planets`, `houses`, `angles` and `aspects`, with the same values as `zodiac`. Each language has its own file in `locale/` that maps every identifier to its label, so load `data.json` together with the languages you need, even if only English:
+`data.json` has `signs`, `decans`, `planets`, `houses`, `angles` and `aspects`, with the same values as `zodiac`. Each language has its own file in `locale/` that maps every identifier to its label, so load `data.json` together with the languages you need, even if only English. Decans are the exception: they have no label of their own, so name them with those of their `sign` and their `number`.
 
 ```js
 import data from 'western-signs/data.json' with { type: 'json' }
@@ -522,11 +579,12 @@ Every identifier has its type, a union of string literals, to use for example in
 | `PlanetId`                                   | `'sun'`, `'moon'`, …                    |
 | `AspectId`                                   | `'conjunction'`, `'trine'`, …           |
 | `HouseId`, `HouseNumber`                     | `'house-1'`, … and `1`, …, `12`         |
+| `DecanId`, `DecanNumber`                     | `'aries-1'`, … and `1`, `2`, `3`        |
 | `ElementId`, `ModalityId`, `PolarityId`      | `'fire'`, `'cardinal'`, `'positive'`, … |
 | `HorizonId`, `MeridianId`, `HouseModalityId` | `'above'`, `'east'`, `'angular'`, …     |
 | `DignityId`                                  | `'domicile'`, `'exaltation'`, …         |
 
-The objects are typed as `Sign`, `Planet`, `House` and `Aspect`, and what `i18n.label()` returns as `Labeled<Sign>`, etc.
+The objects are typed as `Sign`, `Decan`, `Planet`, `House`, `Angle` and `Aspect`, and what `i18n.label()` returns as `Labeled<Sign>`, etc.
 
 ## Migrating from 1.x
 

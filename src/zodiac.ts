@@ -1,6 +1,7 @@
 import { angles } from './data/angles.ts'
 import { aspects } from './data/aspects.ts'
 import { DIGNITIES } from './data/constants.ts'
+import decans from './data/decans.ts'
 import houses from './data/houses.ts'
 import planets from './data/planets.ts'
 import signs from './data/signs.ts'
@@ -9,6 +10,9 @@ import type {
   AngleId,
   Aspect,
   AspectId,
+  Decan,
+  DecanId,
+  DecanNumber,
   DignityId,
   House,
   HouseNumber,
@@ -38,7 +42,7 @@ function deepFreeze<T>(value: T): T {
   return value
 }
 
-deepFreeze([signs, planets, houses, angles, aspects])
+deepFreeze([signs, decans, planets, houses, angles, aspects])
 
 // The longitude within [0, 360), however many turns it is given in
 function toLongitude(value: number): number {
@@ -77,6 +81,42 @@ function getSign(id: SignId): Sign
 function getSign(id: string): Sign | undefined
 function getSign(id: string): Sign | undefined {
   return Object.hasOwn(signs, id) ? signs[id as SignId] : undefined
+}
+
+/**
+ * Get a single decan by identifier.
+ *
+ * @param id - The identifier of the decan, e.g. `'taurus-2'`.
+ * @returns The decan.
+ */
+function getDecan(id: DecanId): Decan
+/**
+ * Get a single decan from any string, e.g. one read from a URL.
+ *
+ * @param id - A string that may be the identifier of a decan.
+ * @returns The decan, or `undefined` if the string is not the identifier of a decan.
+ */
+function getDecan(id: string): Decan | undefined
+/**
+ * Get a single decan by its sign and number.
+ *
+ * @param sign - The identifier of the sign, e.g. `'taurus'`.
+ * @param number - The position of the decan in the sign, from 1 to 3.
+ * @returns The decan.
+ */
+function getDecan(sign: SignId, number: DecanNumber): Decan
+/**
+ * Get a single decan from any string and number, e.g. ones read from a URL.
+ *
+ * @param sign - A string that may be the identifier of a sign.
+ * @param number - A number that may be the position of a decan in the sign.
+ * @returns The decan, or `undefined` if there is no such decan.
+ */
+function getDecan(sign: string, number: number): Decan | undefined
+function getDecan(idOrSign: string, number?: number): Decan | undefined {
+  const id = number === undefined ? idOrSign : `${idOrSign}-${number}`
+
+  return decans.find(decan => decan.id === id)
 }
 
 /**
@@ -152,7 +192,7 @@ function getAngle(id: string): Angle | undefined {
 }
 
 /**
- * Entry point grouping signs, planets, houses, angles and aspects under a single API.
+ * Entry point grouping signs, decans, planets, houses, angles and aspects under a single API.
  *
  * Values are identifiers, the same in every language, e.g. `element: 'earth'`.
  * Use {@link i18n.label | `i18n.label()`} to translate an item, and copy it before changing it,
@@ -204,6 +244,26 @@ export const zodiac = {
      * // Output: 15.48
      */
     degree: (longitude: number): number => degreeAt(longitude)
+  },
+  /** The thirty-six decans, three of 10° in each sign. */
+  decans: {
+    /** Get a single decan by identifier, or by its sign and number. */
+    get: getDecan,
+    /** Get all thirty-six decans, in order along the ecliptic. */
+    all: (): Decan[] => [...decans],
+    /**
+     * Get the decan at an ecliptic longitude, e.g. a planet's from another library.
+     *
+     * @param longitude - The longitude in degrees from 0° Aries. Values outside 0–360 are turned into it.
+     * @throws {Error} If the longitude is not a finite number.
+     * @returns The decan whose range holds the longitude.
+     *
+     * @example
+     * zodiac.decans.at(45.48).id
+     * // Output: 'taurus-2'
+     */
+    at: (longitude: number): Decan =>
+      decans[Math.floor(toLongitude(longitude) / 10)]
   },
   /** The planets, including the Sun and the Moon. */
   planets: {
