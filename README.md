@@ -228,6 +228,18 @@ zodiac.dignities(PLANETS.MARS, SIGNS.SCORPIO, { rulers: 'traditional' })
 // Output: ['domicile']
 ```
 
+With `'all'`, both count, for those who give Scorpio, Aquarius and Pisces two rulers:
+
+```js
+zodiac.dignities(PLANETS.MARS, SIGNS.SCORPIO, { rulers: 'all' })
+// Output: ['domicile']
+
+zodiac.dignities(PLANETS.PLUTO, SIGNS.SCORPIO, { rulers: 'all' })
+// Output: ['domicile']
+```
+
+The result doesn't tell which of the two a dignity comes from. If you need to know, look at the planet's `dignities`.
+
 ### Houses
 
 ```js

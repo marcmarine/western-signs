@@ -46,6 +46,22 @@ describe('zodiac.dignities()', () => {
       ).toEqual([])
     })
 
+    it.each([
+      [PLANETS.MARS, SIGNS.SCORPIO, ['domicile']],
+      [PLANETS.PLUTO, SIGNS.SCORPIO, ['domicile']],
+      [PLANETS.MARS, SIGNS.TAURUS, ['detriment']],
+      [PLANETS.PLUTO, SIGNS.TAURUS, ['detriment']],
+      [PLANETS.MARS, SIGNS.ARIES, ['domicile']],
+      [PLANETS.MARS, SIGNS.GEMINI, []]
+    ] as const)(
+      'should count both rulers with "all": %s in %s is %p',
+      (planet, sign, expected) => {
+        expect(zodiac.dignities(planet, sign, { rulers: 'all' })).toEqual([
+          ...expected
+        ])
+      }
+    )
+
     it('should not change the exaltation and fall', () => {
       const traditional = { rulers: 'traditional' } as const
 

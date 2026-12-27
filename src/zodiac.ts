@@ -301,7 +301,7 @@ export const zodiac = {
    *
    * @param planet - The identifier of the planet, e.g. `'mars'`.
    * @param sign - The identifier of the sign, e.g. `'capricorn'`.
-   * @param options.rulers - Which rulers give the domicile and detriment: `'modern'` (default) or `'traditional'`.
+   * @param options.rulers - Which rulers give the domicile and detriment: `'modern'` (default), `'traditional'`, or `'all'` for those of either.
    * @returns The dignities, in this order: `'domicile'`, `'exaltation'`, `'detriment'`, `'fall'`.
    *
    * @example
@@ -310,18 +310,29 @@ export const zodiac = {
    *
    * zodiac.dignities('mars', 'scorpio', { rulers: 'traditional' })
    * // Output: ['domicile']
+   *
+   * zodiac.dignities('pluto', 'scorpio', { rulers: 'all' })
+   * // Output: ['domicile'], as for Mars
    */
   dignities: (
     planet: PlanetId,
     sign: SignId,
-    options: { rulers?: keyof Rulers } = {}
+    options: { rulers?: keyof Rulers | 'all' } = {}
   ): DignityId[] => {
     const { rulers = 'modern' } = options
     const { domicile, exaltation, detriment, fall } = planets[planet].dignities
+    const systems: (keyof Rulers)[] =
+      rulers === 'all' ? ['modern', 'traditional'] : [rulers]
     const found: [DignityId, boolean][] = [
-      [DIGNITIES.DOMICILE, domicile[rulers].includes(sign)],
+      [
+        DIGNITIES.DOMICILE,
+        systems.some(system => domicile[system].includes(sign))
+      ],
       [DIGNITIES.EXALTATION, exaltation === sign],
-      [DIGNITIES.DETRIMENT, detriment[rulers].includes(sign)],
+      [
+        DIGNITIES.DETRIMENT,
+        systems.some(system => detriment[system].includes(sign))
+      ],
       [DIGNITIES.FALL, fall === sign]
     ]
 
